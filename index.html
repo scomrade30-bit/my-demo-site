@@ -1,55 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Number Game Demo</title>
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wingo Full Live Simulator</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div class="container">
+        <h2>Wingo Live Practice</h2>
+        
+        <div class="timer-tabs">
+            <button class="tab-btn active" onclick="selectTimer(30, this)">30s</button>
+            <button class="tab-btn" onclick="selectTimer(60, this)">1 Min</button>
+            <button class="tab-btn" onclick="selectTimer(120, this)">2 Min</button>
+            <button class="tab-btn" onclick="selectTimer(180, this)">3 Min</button>
+            <button class="tab-btn" onclick="selectTimer(300, this)">5 Min</button>
+        </div>
 
-  <div class="app">
+        <div class="wallet-box">
+            Wallet Balance: ₹<span id="balance">1000</span>
+        </div>
+        
+        <div class="timer-box">
+            <div id="timer-title">Wingo 30s</div>
+            <div id="timer" class="timer-text">00:30</div>
+        </div>
 
-    <h1>Number Game</h1>
+        <!-- Color Betting (Red, Green, Violet) -->
+        <div class="btn-group">
+            <button class="btn green" onclick="placeBet('Green')">Green</button>
+            <button class="btn violet" onclick="placeBet('Violet')">Violet</button>
+            <button class="btn red" onclick="placeBet('Red')">Red</button>
+        </div>
 
-    <div class="buttons">
-      <button>Random</button>
-      <button>x1</button>
-      <button>x5</button>
-      <button>x10</button>
-      <button>x20</button>
+        <!-- Number Betting (0-9) -->
+        <div class="number-grid">
+            <button class="num-btn violet-red" onclick="placeBet('0')">0</button>
+            <button class="num-btn green" onclick="placeBet('1')">1</button>
+            <button class="num-btn red" onclick="placeBet('2')">2</button>
+            <button class="num-btn green" onclick="placeBet('3')">3</button>
+            <button class="num-btn red" onclick="placeBet('4')">4</button>
+            <button class="num-btn violet-green" onclick="placeBet('5')">5</button>
+            <button class="num-btn red" onclick="placeBet('6')">6</button>
+            <button class="num-btn green" onclick="placeBet('7')">7</button>
+            <button class="num-btn red" onclick="placeBet('8')">8</button>
+            <button class="num-btn green" onclick="placeBet('9')">9</button>
+        </div>
+
+        <!-- Big / Small Betting -->
+        <div class="btn-group margin-top">
+            <button class="btn big" onclick="placeBet('Big')">Big</button>
+            <button class="btn small" onclick="placeBet('Small')">Small</button>
+        </div>
+
+        <div class="bet-input">
+            <label>Bet Amount: ₹</label>
+            <input type="number" id="bet-amount" value="10" min="10">
+        </div>
+
+        <div id="bet-status"></div>
+
+        <h3>Game History</h3>
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>Number</th>
+                    <th>Big/Small</th>
+                    <th>Color</th>
+                </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+        </table>
     </div>
-
-    <div class="big-small">
-      <button>Big</button>
-      <button>Small</button>
-    </div>
-
-    <div class="tabs">
-      <button>Game History</button>
-      <button>Chart</button>
-      <button>My History</button>
-    </div>
-
-    <div class="history">
-
-      <div class="header">
-        <span>Period</span>
-        <span>Number</span>
-        <span>Big Small</span>
-        <span>Color</span>
-      </div>
-
-      <div id="historyList"></div>
-
-    </div>
-
-  </div>
-
-  <script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
