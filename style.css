@@ -1,0 +1,106 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #17102f;
+  color: white;
+}
+
+.app {
+  max-width: 800px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1 {
+  text-align: center;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.buttons button {
+  background: #28194b;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.big-small {
+  display: flex;
+  margin-bottom: 30px;
+}
+
+.big-small button {
+  width: 50%;
+  padding: 18px;
+  font-size: 20px;
+}
+
+.big-small button:first-child {
+  background: orange;
+}
+
+.big-small button:last-child {
+  background: #5c9be8;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 18px;
+  background: #28194b;
+  color: white;
+  border-radius: 10px;
+}
+
+.history {
+  background: #251848;
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr 1fr;
+  padding: 18px;
+  align-items: center;
+}
+
+.header {
+  background: #e8b735;
+  color: white;
+  font-weight: bold;
+}
+
+.row {
+  border-bottom: 1px solid #35265b;
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.green {
+  color: #25c879;
+}
+
+.red {
+  color: #ff4545;
+}
+
+.pink {
+  color: #e957cf;
+}
